@@ -6,6 +6,9 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { join } from 'path';
 import { HealthModule } from './health/health.module.js';
+import { FarmsModule } from './farms/farms.module.js';
+import { AnimalsModule } from './animals/animals.module.js';
+import { ReadingsModule } from './readings/readings.module.js';
 
 @Module({
   imports: [
@@ -33,6 +36,9 @@ import { HealthModule } from './health/health.module.js';
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     HealthModule,
+    FarmsModule,
+    AnimalsModule,
+    ReadingsModule,
   ],
 })
 export class AppModule {}
