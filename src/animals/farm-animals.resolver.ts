@@ -1,14 +1,12 @@
-import { Parent, ResolveField, Resolver } from '@nestjs/graphql';
+import { Context, Parent, ResolveField, Resolver } from '@nestjs/graphql';
+import type { GqlContext } from '../common/gql-context.js';
 import { Farm } from '../farms/farm.entity.js';
 import { Animal } from './animal.entity.js';
-import { AnimalsService } from './animals.service.js';
 
 @Resolver(() => Farm)
 export class FarmAnimalsResolver {
-  constructor(private readonly animalsService: AnimalsService) {}
-
   @ResolveField(() => [Animal])
-  animals(@Parent() farm: Farm): Promise<Animal[]> {
-    return this.animalsService.findByFarmId(farm.id);
+  animals(@Parent() farm: Farm, @Context() ctx: GqlContext): Promise<Animal[]> {
+    return ctx.loaders.animalsByFarmId.load(farm.id);
   }
 }

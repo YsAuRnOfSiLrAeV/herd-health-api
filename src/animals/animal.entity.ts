@@ -1,5 +1,13 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, Index, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  Index,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { Farm } from '../farms/farm.entity.js';
 import { AnimalStatus } from './animal-status.enum.js';
 
@@ -8,29 +16,29 @@ import { AnimalStatus } from './animal-status.enum.js';
 export class Animal {
   @Field(() => ID)
   @PrimaryGeneratedColumn()
-  id: number
+  id: number;
 
   @Field()
   @Column({ unique: true })
-  tag: string
+  tag: string;
 
   @Field(() => String, { nullable: true })
   @Column({ type: 'varchar', nullable: true })
-  name: string | null
+  name: string | null;
 
   @Field(() => AnimalStatus)
   @Column({ type: 'enum', enum: AnimalStatus, default: AnimalStatus.ACTIVE })
-  status: AnimalStatus
+  status: AnimalStatus;
 
   @Index()
   @Column()
-  farmId: number
+  farmId: number;
 
   @ManyToOne(() => Farm, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'farmId' })
-  farm: Farm
+  farm: Farm;
 
   @Field()
   @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date
+  createdAt: Date;
 }

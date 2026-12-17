@@ -9,6 +9,9 @@ import { HealthModule } from './health/health.module.js';
 import { FarmsModule } from './farms/farms.module.js';
 import { AnimalsModule } from './animals/animals.module.js';
 import { ReadingsModule } from './readings/readings.module.js';
+import type { GqlContext } from './common/gql-context.js';
+import { LoadersFactory } from './common/loaders/loaders.factory.js';
+import { LoadersModule } from './common/loaders/loaders.module.js';
 
 @Module({
   imports: [
@@ -19,7 +22,7 @@ import { ReadingsModule } from './readings/readings.module.js';
         type: 'postgres',
         host: config.get<string>('DB_HOST'),
         port: Number(config.get('DB_PORT')),
-        username: config.get<string>('DB_USER'),  
+        username: config.get<string>('DB_USER'),
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_NAME'),
         autoLoadEntities: true,
@@ -28,12 +31,17 @@ import { ReadingsModule } from './readings/readings.module.js';
         logging: true,
       }),
     }),
-    GraphQLModule.forRoot<ApolloDriverConfig>({
+    GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
-      sortSchema: true,
-      playground: false,
-      plugins: [ApolloServerPluginLandingPageLocalDefault()],
+      imports: [LoadersModule],
+      inject: [LoadersFactory],
+      useFactory: (loadersFactory: LoadersFactory) => ({
+        autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+        sortSchema: true,
+        playground: false,
+        plugins: [ApolloServerPluginLandingPageLocalDefault()],
+        context: (): GqlContext => ({ loaders: loadersFactory.create() }),
+      }),
     }),
     HealthModule,
     FarmsModule,
