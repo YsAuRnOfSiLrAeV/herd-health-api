@@ -9,8 +9,8 @@ export class FarmsService {
     @InjectRepository(Farm) private readonly farmsRepo: Repository<Farm>,
   ) {}
 
-  findAll(): Promise<Farm[]> {
-    return this.farmsRepo.find({ order: { id: 'ASC' } });
+  findAll(limit: number): Promise<Farm[]> {
+    return this.farmsRepo.find({ order: { id: 'ASC' }, take: limit });
   }
 
   findById(id: number): Promise<Farm | null> {

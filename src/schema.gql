@@ -24,7 +24,7 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 type Farm {
-  animals: [Animal!]!
+  animals(limit: Int! = 50): [Animal!]!
   createdAt: DateTime!
   id: ID!
   name: String!
@@ -33,7 +33,7 @@ type Farm {
 type Query {
   animal(id: ID!): Animal
   farm(id: ID!): Farm
-  farms: [Farm!]!
+  farms(limit: Int! = 50): [Farm!]!
   ping: String!
   reading(id: ID!): Reading
 }
