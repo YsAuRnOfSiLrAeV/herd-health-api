@@ -30,6 +30,16 @@ type Farm {
   name: String!
 }
 
+type IngestReadingsResult {
+  inserted: Int!
+  received: Int!
+  unknownAnimalIds: [Int!]!
+}
+
+type Mutation {
+  ingestReadings(readings: [ReadingInput!]!): IngestReadingsResult!
+}
+
 type Query {
   animal(id: ID!): Animal
   farm(id: ID!): Farm
@@ -43,6 +53,13 @@ type Reading {
   animal: Animal!
   id: ID!
   receivedAt: DateTime!
+  recordedAt: DateTime!
+  temperature: Float!
+}
+
+input ReadingInput {
+  activity: Int!
+  animalId: Int!
   recordedAt: DateTime!
   temperature: Float!
 }
